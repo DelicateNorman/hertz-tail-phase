@@ -1,0 +1,15 @@
+# Audit — 27 December 2026
+
+## Status
+
+Read the strain convolution, iterative bound and bell-shape statement in Stefanov and Kevrekidis (arXiv:1105.3364v1). Read the endpoint calculation of Ahnert and Pikovsky (arXiv:0808.3059v3, Section III C). Their shift equation permits a periodic multiplier. They average the computed derivative over the last sixth of their domain. This can suppress oscillations; exact cancellation of a periodic derivative is guaranteed for whole spacings. The English–Pego and Chatterjee records were checked bibliographically, not from full text. In particular, we do not attribute a sharper phase theorem to them. Compared arXiv, Crossref, DataCite, OpenAlex records, Commons entries, solutions and GitHub issues. PC-844 and its tail discussion concern a dimer. We found no decision of the question as stated; the search is not exhaustive.
+
+## Checks
+
+1. The unit-norm force iteration uses the positivity of the tent quadratic form and only needs a converging subsequence. Log-concavity, nonvanishing peak, decay and positivity of the limit are separate checks. No uniqueness is invoked.
+2. The endpoint derivative has a negative variance correction. The portion of the averaging interval to the right of the current point cannot be discarded without a bound. Checked a rough curvature estimate first and used a summable backward displacement to obtain the sharp order. The two geometric sums in (11) also follow by differencing the proposed expansion.
+3. The dilation identity gives a conditional mean, not an unconditional moment. The peak and force width inequalities give separate phase brackets. Both 128-bit balls and rational comparisons prove the numerical separation at 48. Monotonicity extends it upwards. The same ball comparison is inconclusive at 32.
+4. Checked that the Hölder and finite grid inequalities are applied with outward slack. The phase comparison is strict and stable under local convergence at positive sample points. The stopping argument does not assert affordable complexity. At the Hertz exponent, equal hypothetical normalized inputs and a much shorter window both fail the demonstration in bracket.py.
+5. The short spline run has much larger variation than the long run. One-sided degree-15 interpolation at the crest in a preliminary C++ trial gave an inadmissible negative second difference. The final stencil uses even reflection and checks the core. Long runs agree near (1.205 − 3.336 i) times 10^(-11) for the first coefficient. This comparison is diagnostic only. Both computations involve discretization, a truncated integration range and iteration; neither proves that a true pulse has this signal.
+
+OpenAI Codex (gpt-6.3-astra xhigh) assisted with literature, mathematics, code, tests and writing. Tools included Python, NumPy, SciPy, python-flint/Arb, C++17, g++, Ruff, Pandoc, TeX Live, Poppler, curl, Git and GitHub CLI. The selected development records include initial numerical trials, public progress notes, source checks, tests and manuscript sections. Use the final scripts for reproduction. See the guide for attribution and licensing.
